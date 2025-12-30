@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- <meta http-equiv="X-UA-Compatible" content="IE=edge" /> -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/home/global.css" />
+    <link rel="stylesheet" href="/home/header.css" />
+    <link rel="stylesheet" href="/home/style.css" />
+    <link rel="stylesheet" href="/home/post.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <style>
+      .swiper {
+        width: 550px;
+        height: 300px;
+      }
+
+      .swiper-button-prev::after,
+      .swiper-button-next::after {
+        color: #ffff;
+        font-size: 20px;
+        height: 100%;
+      }
+
+      .swiper-pagination-bullet-active {
+        background: #fff;
+      }
+    </style>
+    <%-style%>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("[data-accordion]").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const submenu = btn.nextElementSibling;
+            const icon = btn.querySelector("svg");
+
+            submenu.classList.toggle("hidden");
+            icon.classList.toggle("rotate-90");
+          });
+        });
+      });
+    </script>
+    <title>دیوار</title>
+  </head>
+  <body dir="rtl">
+    <section class="grid">
+      <%-include("./header.ejs")%> <%-include("./aside.ejs")%>
+
+      <main>
+        <div class="main-button">
+          <a href="#">
+            <img src="/home/img/suitcase.svg" alt="" />
+            <span>با دیوار، بگرد دنبال کار</span>
+          </a>
+        </div>
+        <h1 class="main-title">دیوار تهران:‌ انواع آگهی‌ها و خدمات در تهران</h1>
+        <div class=""><%-body%></div>
+      </main>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/main/category.js"></script>
+    <script src="/js/main/search.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      const callDetailBtn = document.querySelector("#call-detail");
+
+      if (callDetailBtn) {
+        const mobile = callDetailBtn.dataset.mobile;
+
+        callDetailBtn.addEventListener("click", () => {
+          Swal.fire({
+            title: mobile,
+            confirmButtonText: "تماس",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = `tel:${mobile}`;
+            }
+          });
+        });
+      }
+
+      const swiper = new Swiper(".swiper", {
+        direction: "horizontal",
+        loop: true,
+        pagination: {
+          el: ".swiper-pagination",
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+      });
+    </script>
+
+    <%-script%>
+  </body>
+</html>

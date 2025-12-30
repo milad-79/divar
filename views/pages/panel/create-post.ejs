@@ -1,0 +1,97 @@
+<div class="col-lg-12 d-flex align-items-center justify-content-center">
+  <div class="card" style="width: 700px">
+    <%if(showBack){%>
+    <div class="p-3">
+      <a href="/post/create" class="btn btn-danger">بازگشت به همه ی دسته ها</a>
+    </div>
+    <%}%>
+    <div class="p-3">
+      <%if(!options){%> <%if(categories && categories.length > 0 ){%>
+      <ul class="list-unstyled p-0 m-0">
+        <%categories.forEach(category => {%>
+        <li style="margin-top: 8px">
+          <a
+            href="?slug=<%=category.slug%>"
+            class="d-flex align-items-center justify-content-between p-3 mb-1 bg-light rounded text-decoration-none text-dark shadow-sm"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <span class="ti ti-<%=category.icon%> fs-7 text-dark"></span>
+              <span class="text-dark fs-4"><%=category.name%></span>
+            </div>
+            <span class="ti ti-chevron-left text-dark fs-7"></span>
+          </a>
+        </li>
+        <%})%>
+      </ul>
+      <%}%> <%}else{%>
+      <form action="/post/create" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="lat" id="lat" />
+        <input type="hidden" name="lng" id="lng" />
+        <input
+          type="hidden"
+          name="category"
+          id="category"
+          value="<%=category%>"
+        />
+        <div class="p-2">
+          <label>انتخاب آدرس</label>
+          <div id="map-element" class="w-100 m-1" style="height: 300px"></div>
+        </div>
+        <div class="p-2">
+          <label>تصاویر آگهی</label>
+          <input type="file" name="images" multiple class="form-control mt-1" />
+        </div>
+        <div class="p-2">
+          <label>عنوان آگهی</label>
+          <input
+            type="text"
+            name="title_post"
+            placeholder="عنوان آگهی"
+            class="form-control mt-1"
+          />
+        </div>
+        <div class="p-2 mt-1">
+          <label>توضیحات آگهی</label>
+          <textarea
+            class="form-control mt-1"
+            name="description"
+            placeholder="توضیحات آگهی"
+          ></textarea>
+        </div>
+        <div class="p-2 mt-1">
+          <label>مبلغ با قیمت آگهی جهت نمایش</label>
+          <input
+            type="text"
+            name="amount"
+            placeholder="مبلغ"
+            class="form-control mt-1"
+          />
+        </div>
+        <%options.forEach(option => {%>
+        <label class="mr-2"
+          ><%=option.title%><%=option.required? " * ": ""%></label
+        >
+        <%if(option.type === "array"){%>
+        <div class="p-2">
+          <select name="<%=option.title%>" class="form-select">
+            <%option.enum.forEach(item => {%>
+            <option value="<%=item%>"><%=item%></option>
+            <%})%>
+          </select>
+        </div>
+        <%}else{%>
+        <div class="p-2">
+          <input
+            type="text"
+            name="<%=option.title%>"
+            class="form-control"
+            placeholder="<%=option.guid%>"
+          />
+        </div>
+        <%}%> <%})%>
+        <button type="submit" class="btn btn-danger">انتشار آگهی</button>
+      </form>
+      <%}%>
+    </div>
+  </div>
+</div>

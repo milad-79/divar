@@ -1,0 +1,112 @@
+<div class="container">
+  <div class="post">
+    <div class="post-content">
+      <!-- TITLE -->
+      <div class="post-title">
+        <div class="post-title-h1"><%= post.title %></div>
+        <div class="post-title-location">
+          <%= (post.city || post.province) %>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="post-action">
+        <button class="post-button-action button" id="call-detail">
+          اطلاعات تماس
+        </button>
+        <button class="post-button-chat button">چت</button>
+
+        <img class="post-bookmark" src="/home/img/bookmark.svg" alt="" />
+        <img class="post-share" src="/home/img/share.svg" alt="" />
+      </div>
+
+      <!-- OPTIONS LIST -->
+      <div class="post-list">
+        <a href="#" class="post-landing">
+          <div class="post-row">
+            <div class="post-landing-mobile">
+              <img src="/home/img/mobile.svg" alt="" />
+              <p>مشخصات کامل آگهی</p>
+            </div>
+            <div class="post-landing-arrow">
+              <img src="/home/img/arrow-down.svg" alt="" />
+            </div>
+          </div>
+        </a>
+
+        <% for (key in post.options) { %>
+        <hr />
+        <div class="post-list-item post-row">
+          <div class="post-list-title"><%= key %></div>
+          <div class="post-list-detail"><%= post.options[key] %></div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="post-description">
+        <h2 class="post-description-title">توضیحات</h2>
+        <div class="post-description-detail">
+          <p><%= post.content %></p>
+        </div>
+      </div>
+    </div>
+    <!-- post-content -->
+
+    <!-- IMAGE / SLIDER -->
+    <div class="post-image">
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <% if (post.images?.length) { %> <% post.images.forEach(image => { %>
+          <div class="swiper-slide">
+            <img
+              src="/<%= image %>"
+              alt=""
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <% }) %> <% } else { %>
+          <div
+            class="bg-gray-100 w-[500px] h-[330px] flex justify-center items-center"
+          >
+            <i class="ti ti-camera-off text-gray-400 text-[80px]"></i>
+          </div>
+          <% } %>
+        </div>
+
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+
+    <!-- NOTE -->
+    <div class="post-note">
+      <div class="post-note-input border boreder-gray-100 rounded-[4px]">
+        <textarea name="note" id="note" placeholder="یادداشت شما..."></textarea>
+      </div>
+      <p>یادداشت تنها برای شما قابل دیدن است و پس از حذف آگهی، پاک خواهد شد.</p>
+    </div>
+
+    <!-- LINKS -->
+    <div>
+      <a href="#" class="post-privacy-link">
+        <div class="post-privacy post-row">
+          <img src="/home/img/message.svg" alt="" />
+          <p>راهنمایی خرید امن</p>
+        </div>
+      </a>
+    </div>
+
+    <div>
+      <a href="#" class="post-privacy-link">
+        <div class="post-privacy post-row">
+          <img src="/home/img/message.svg" alt="" />
+          <p>ثبت تخلف و مشکل آگهی</p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <!-- post -->
+</div>
+<!-- container -->
