@@ -1,9 +1,12 @@
+import { config } from "dotenv";
 import { createTransport } from "nodemailer";
+
+config();
 
 export const transporter = createTransport({
   service: "gmail",
   auth: {
-    user: "miladostadi1379@gmail.com",
-    pass: "unrb nvpn tltt frpc",
+    user: process.env.NODEMAILER_USER,
+    pass: process.env.NODEMAILER_PASS,
   },
 });
